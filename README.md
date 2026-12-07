@@ -1,4 +1,4 @@
-# Geonwoo (Aiden) Park
+# Aiden Park
 
 Software Systems student at Simon Fraser University, based in Vancouver. Seeking **Summer 2027 software engineering co-op and internship opportunities**.
 
