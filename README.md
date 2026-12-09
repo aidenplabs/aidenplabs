@@ -4,8 +4,6 @@ I study **Software Systems at Simon Fraser University** in Vancouver, BC. I’m 
 
 [Portfolio](https://aidenplabs.github.io/) / [LinkedIn](https://www.linkedin.com/in/aiden-park-61287728b/) / [Email](mailto:aivsaiden@gmail.com)
 
-I built a multiplayer version of my campus during finals. The part I didn’t expect was hearing that students had met alumni in the game and started talking about careers. Now I’m interested in what makes someone stick around long enough to meet another person.
-
 ## Products I built
 
 ### [Still on Campus](https://still-on-campus.pages.dev/) | Multiplayer web app
