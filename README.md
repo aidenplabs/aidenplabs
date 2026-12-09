@@ -1,23 +1,42 @@
-# Aiden Park
+# Hi, I’m Aiden Park
 
-Software Systems student at Simon Fraser University, based in Vancouver. Seeking **Summer 2027 software engineering co-op and internship opportunities**.
+I study **Software Systems at Simon Fraser University** in Vancouver, BC. I’m looking for a **Summer 2027 software engineering co-op**, especially on a backend, full-stack, or mobile team.
 
-I run **Still on Campus**, a multiplayer web app for SFU students, and built **TryMyDays**, an iOS video app I took from concept to beta. My work spans product requirements, mobile/backend development, release testing, and beta promotion. I'm especially interested in backend development, system design, and software reliability and security.
+[Portfolio](https://aidenplabs.github.io/) / [LinkedIn](https://www.linkedin.com/in/aiden-park-61287728b/) / [Email](mailto:aivsaiden@gmail.com)
 
-## Selected work
+I built a multiplayer version of my campus during finals. The part I didn’t expect was hearing that students had met alumni in the game and started talking about careers. Now I’m interested in what makes someone stick around long enough to meet another person.
 
-| Project | My role and focus | Public material |
-| --- | --- | --- |
-| **Still on Campus** | Built and operate a pixel-art SFU campus for chat and multiplayer games. Player feedback guides updates. Cloudflare Durable Objects and WebSockets keep match updates within each game room. | [Visit the live campus](https://still-on-campus.pages.dev/) |
-| **TryMyDays** | Solo founder and developer. React Native/TypeScript, Supabase/PostgreSQL, private-media workflows, playback performance, and failure recovery. | [Product](https://trymydays.com) · [Engineering write-up](https://medium.com/@rjsdn9911/a-2-second-video-delay-taught-me-why-system-design-matters-ed3d1a2236ad). Source is private. |
-| **Preflight Guard** | Open-source TypeScript CLI and GitHub Action for narrow pre-deployment risk checks, confidence-aware findings, and CI reports. | [Action](https://github.com/aidenplabs/preflight-guard-action) · [Core engine](https://github.com/aidenplabs/preflight-guard) |
-| **Reaction Rush** | Co-developed the original Python TCP multiplayer game with Amraj Koonar. My documented fixes include disconnect locking and cross-platform Tkinter text sizing. | [Team repository](https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush) · [My disconnect fix](https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush/commit/5f3a65e0ac5e0bd93eea31bc46ca007b1cf2f0ef). The repository includes later v2 work. |
-| **Social Gaming Platform** | C++ team project at SFU. Game-definition loading and validation, loader/engine interfaces, and tests. | School repository is private. |
+## Products I built
 
-## Tools I use
+### [Still on Campus](https://still-on-campus.pages.dev/) | Multiplayer web app
 
-TypeScript · JavaScript · SQL · C++ · Python · React Native · Expo · PostgreSQL · Supabase · Git · Docker · GitHub Actions
+Walk around a pixel-art version of SFU Burnaby, chat with people nearby, or join a game. I designed, built, and run the site.
 
-## Links
+- **First week.** I tracked 129 distinct accounts. Of those, 75 played a game on their first visit. After I adjusted the games based on player feedback, daily average session length rose from about 3 minutes to over 7.
+- **Real-time updates.** Cloudflare Durable Objects and WebSockets keep match updates inside each game room. In snowball matches, I skip database writes when an idle player’s input hasn’t changed.
+- **Concurrent moves.** Two players can act on the same version of a match. I check the SQLite row version before saving and retry against the latest state if another move got there first.
 
-[Portfolio](https://aidenplabs.github.io) · [LinkedIn](https://www.linkedin.com/in/geonwoo-park-61287728b/) · [Medium](https://medium.com/@rjsdn9911)
+### [TryMyDays](https://trymydays.com/) | iOS social app
+
+I took TryMyDays from an idea to a React Native beta. People could film a routine in short clips, share it as a vlog, and try someone else’s day.
+
+- **Playback.** Returning to the feed could mean waiting over a second for video. Briefly keeping the iOS audio session active across screens cut that delay from **1.19–1.30 s to 294–404 ms**.
+- **Feed queries.** I rewrote the PostgreSQL query to use partial indexes. In a local benchmark it took **0.56 ms**, down from **90.4 ms**.
+- **Recovery.** I kept the same media ID across upload retries so an interrupted upload could resume after an app restart without creating a second asset.
+
+[Read my engineering notes on playback, caching, and infrastructure costs](https://medium.com/@rjsdn9911/a-2-second-video-delay-taught-me-why-system-design-matters-ed3d1a2236ad)
+
+## Code you can inspect
+
+**[Preflight Guard](https://github.com/aidenplabs/preflight-guard)** / TypeScript, Node.js, GitHub Actions  
+I built a CLI that flags exposed Supabase service-role keys and potential Next.js access-control gaps. I tested it on eight public repositories. The [GitHub Action](https://github.com/aidenplabs/preflight-guard-action) lets teams choose which findings should fail a build.
+
+**[Reaction Rush](https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush)** / Python, TCP, Tkinter  
+Amraj Koonar and I built the original multiplayer game. When a player disconnected, the server could freeze the match. [My fix](https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush/commit/5f3a65e0ac5e0bd93eea31bc46ca007b1cf2f0ef) moved broadcasts outside the shared-state lock so the remaining players could finish.
+
+## Team engineering
+
+**Multiplayer Game Engine** / C++, Tree-sitter, CMake, GoogleTest  
+I built the part that turns game scripts into rules the engine can reuse across matches. The loader catches duplicate definitions and invalid player counts before a game starts. I also worked with teammates on the loader interface and tests. The course repository is private.
+
+Outside of software, I follow markets, debate what AI might change next, and practice flying a mini drone. If you know a great iced Americano in Vancouver, I’m taking recommendations year-round.
