@@ -2,13 +2,14 @@
 
 I study **Software Systems at Simon Fraser University** in Vancouver, BC. I’m looking for a **Summer 2027 software engineering co-op**, especially on a backend, full-stack, or mobile team.
 
-[Portfolio](https://aidenplabs.github.io/) / [LinkedIn](https://www.linkedin.com/in/aiden-park-61287728b/) / [Email](mailto:aivsaiden@gmail.com)
+[Portfolio](https://aidenplabs.github.io/) / [LinkedIn](https://www.linkedin.com/in/aiden-park-61287728b/) / [Email](mailto:aiden.gw.park@gmail.com)
 
 ## Products I built
 
 ### [Still on Campus](https://still-on-campus.pages.dev/) | Multiplayer web app
 
-Walk around a pixel-art version of SFU Burnaby, chat with people nearby, or join a game. I designed, built, and run the site. 
+Walk around a pixel-art version of SFU Burnaby, chat with people nearby, or join a game. I designed, built, and run the site.
+
 The part I didn’t expect was hearing that students had met alumni in the game and started talking about careers. Now I’m interested in what makes someone stick around long enough to meet another person.
 
 - **First week.** I tracked 129 distinct accounts. Of those, 75 played a game on their first visit. After I adjusted the games based on player feedback, daily average session length rose from about 3 minutes to over 7.
@@ -38,4 +39,10 @@ Amraj Koonar and I built the original multiplayer game. When a player disconnect
 **Multiplayer Game Engine** / C++, Tree-sitter, CMake, GoogleTest  
 I built the part that turns game scripts into rules the engine can reuse across matches. The loader catches duplicate definitions and invalid player counts before a game starts. I also worked with teammates on the loader interface and tests. The course repository is private.
 
-Outside of software, I follow markets, debate what AI might change next, and practice flying a mini drone. If you know a great iced Americano in Vancouver, I’m taking recommendations year-round.
+## A bit about me
+
+I got curious about networks while serving in a communications role during my military service in South Korea. That curiosity led me to study computing in Canada.
+
+Outside of software, I follow markets, debate what AI might change next, and practise flying a mini drone. I listen to just about everything, especially hip-hop and jazz lately. Vancouver iced Americano recommendations are welcome year-round.
+
+[More of my writing on Medium](https://medium.com/@rjsdn9911)
