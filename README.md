@@ -1,4 +1,4 @@
-# Hi, I’m Aiden Park
+# Aiden Park
 
 I study **Software Systems at Simon Fraser University** in Vancouver, BC. I’m looking for a **Summer 2027 software engineering co-op**, especially on a backend, full-stack, or mobile team.
 
