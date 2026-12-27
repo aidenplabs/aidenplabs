@@ -1,26 +1,28 @@
 # Aiden Park
 
-I study **Software Systems at Simon Fraser University** in Vancouver, BC. I’m looking for a **Summer 2027 software engineering co-op**, especially on a backend, full-stack, or mobile team.
+I study **Software Systems at Simon Fraser University** in Vancouver, BC. I’m looking for a **Summer 2027 software engineering co-op**, in web or mobile development.
 
 [Portfolio](https://aidenplabs.github.io/) / [LinkedIn](https://www.linkedin.com/in/aiden-park-61287728b/) / [Email](mailto:aiden.gw.park@gmail.com)
 
 ## Products I built
 
-### [Still on Campus](https://still-on-campus.pages.dev/) | Multiplayer web app
+### [Still on Campus](https://stilloncampus.com/) | Multiplayer browser game
 
-I kept hearing how hard it was to make friends at SFU. I built a pixel version of our Burnaby campus so students could meet through a game, then stick around to chat.
+I wanted to give students and alumni a reason to talk to someone new. I built and run a game where people can explore SFU Burnaby and UBC Vancouver, visit each other’s rooms and meet up for a match.
 
-The part I didn’t expect was hearing that students had met alumni in the game and started talking about careers. Now I’m interested in what makes someone stick around long enough to meet another person.
+With only a few people online, waiting alone in a lobby felt like a dead end. I let hosts post an invitation in global chat and keep exploring. Players on either campus can join from the invitation. A countdown brings everyone back when the match starts.
 
-- **First week.** I tracked 129 distinct accounts. Of those, 75 played a game on their first visit. After I adjusted the games based on player feedback, daily average session length rose from about 3 minutes to over 7.
-- **Real-time updates.** Cloudflare Durable Objects and WebSockets keep match updates inside each game room. In snowball matches, I skip database writes when an idle player’s input hasn’t changed.
-- **Concurrent moves.** Two players can act on the same version of a match. I check the SQLite row version before saving and retry against the latest state if another move got there first.
+- **Player activity.** From December 3–26, 2026, I tracked **177 distinct accounts, 556 visits and about 52 hours of active play**. On their first visit, 96 accounts tried a game, including solo games.
+- **First week.** Of the first 129 accounts, 75 tried a game on their first visit. During that week I adjusted the games based on feedback, and daily average session length rose from about 3 minutes to over 7.
+- **Player feedback.** Some students told me they kept in touch with alumni on LinkedIn after meeting in the game.
+- **Real-time updates.** I used Cloudflare Durable Objects and WebSockets to send match updates to the players in each room. In snowball fights, I skip database writes when an idle player’s input hasn’t changed.
+- **Concurrent moves.** When two players act on the same version of a match, I check the SQLite row version before saving and retry a conflicting move against the latest state.
 
 ### [TryMyDays](https://trymydays.com/) | iOS social app
 
-I wanted to make it easier to film a routine and try one I’d seen in a vlog. I built a React Native beta where each post doubles as a step-by-step plan.
+I wanted to make it easier to film a routine and try one I’d seen in a vlog. I built an iPhone app in React Native where each post doubles as a step-by-step plan.
 
-- **Playback.** Returning to the feed could mean waiting over a second for video. Briefly keeping the iOS audio session active across screens cut that delay from **1.19–1.30 s to 294–404 ms**.
+- **Playback.** Returning to the feed could mean waiting over a second for video. Briefly keeping the iOS audio session active across screens cut that delay from about **1.2 s to 0.4 s**.
 - **Feed queries.** I rewrote the PostgreSQL query to use partial indexes. In a local benchmark it took **0.56 ms**, down from **90.4 ms**.
 - **Recovery.** I kept the same media ID across upload retries so an interrupted upload could resume after an app restart without creating a second asset.
 
@@ -29,7 +31,7 @@ I wanted to make it easier to film a routine and try one I’d seen in a vlog. I
 ## Code you can inspect
 
 **[Preflight Guard](https://github.com/aidenplabs/preflight-guard)** / TypeScript, Node.js, GitHub Actions  
-I wanted people building their first app to have a free security check before launch. My CLI flags exposed Supabase service-role keys and potential Next.js access-control gaps. I tested it on eight public repositories. The [GitHub Action](https://github.com/aidenplabs/preflight-guard-action) lets teams choose which findings should fail a build.
+I wanted people building their first app to have a free security check before launch. My open-source CLI flags exposed Supabase service-role keys and potential Next.js access-control gaps. I tested it on eight public repositories. The [GitHub Action](https://github.com/aidenplabs/preflight-guard-action) lets teams choose which findings should fail a build.
 
 **[Reaction Rush](https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush)** / Python, TCP, Tkinter  
 Amraj Koonar and I built the original game so friends could race each other’s reflexes from different computers. When a player disconnected, the server could freeze the match. [My fix](https://github.com/AmrajKoonar/CMPT371_A3_Reaction_Rush/commit/5f3a65e0ac5e0bd93eea31bc46ca007b1cf2f0ef) moved broadcasts outside the shared-state lock so the remaining players could finish.
